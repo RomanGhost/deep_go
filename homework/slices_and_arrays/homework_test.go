@@ -11,35 +11,67 @@ import (
 
 type CircularQueue struct {
 	values []int
-	// need to implement
+	start  int
+	end    int
+	isFull bool
 }
 
 func NewCircularQueue(size int) CircularQueue {
-	return CircularQueue{} // need to implement
+	return CircularQueue{
+		values: make([]int, size),
+		start:  0,
+		end:    0,
+	}
 }
 
 func (q *CircularQueue) Push(value int) bool {
-	return false // need to implement
+	if q.isFull {
+		return false
+	}
+
+	q.values[q.end] = value
+	q.end = (q.end + 1) % len(q.values)
+	q.isFull = q.start == q.end
+
+	return true
 }
 
 func (q *CircularQueue) Pop() bool {
-	return false // need to implement
+	if q.Empty() {
+		return false
+	}
+
+	q.start = (q.start + 1) % len(q.values)
+	q.isFull = false
+
+	return true
 }
 
 func (q *CircularQueue) Front() int {
-	return -1 // need to implement
+	if q.Empty() {
+		return -1
+	}
+
+	return q.values[q.start]
 }
 
 func (q *CircularQueue) Back() int {
-	return -1 // need to implement
+	if q.Empty() {
+		return -1
+	}
+
+	if q.end == 0 {
+		return q.values[len(q.values)-1]
+	}
+	return q.values[q.end-1]
 }
 
 func (q *CircularQueue) Empty() bool {
-	return false // need to implement
+	return !q.isFull && q.start == q.end
 }
 
 func (q *CircularQueue) Full() bool {
-	return false // need to implement
+	return q.isFull
 }
 
 func TestCircularQueue(t *testing.T) {
