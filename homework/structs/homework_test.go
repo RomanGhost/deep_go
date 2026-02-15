@@ -106,11 +106,11 @@ type Coords struct {
 }
 
 type GamePerson struct {
-	name       []byte
 	coords     Coords
 	gold       uint32
 	man        uint16
 	health     uint16
+	name       []byte
 	respect    uint8
 	strength   uint8
 	experience uint8
